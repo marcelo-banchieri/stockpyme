@@ -1,6 +1,6 @@
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict, Field
-
+from pydantic import BaseModel, ConfigDict, EmailStr, Field
+from app.models import RolUsuario
 
 class CategoriaCrear(BaseModel):
     nombre: str = Field(min_length=1, max_length=100)
@@ -73,3 +73,27 @@ class ProductoLeer(BaseModel):
     proveedor: ProveedorLeer | None
 
     model_config = ConfigDict(from_attributes=True)
+
+class UsuarioCrear(BaseModel):
+    nombre: str = Field(min_length=1, max_length=100)
+    email: EmailStr
+    password: str = Field(min_length=8, max_length=128)
+    rol: RolUsuario = RolUsuario.vendedor
+
+
+class UsuarioActualizar(BaseModel):
+    nombre: str | None = Field(default=None, min_length=1, max_length=100)
+    password: str | None = Field(default=None, min_length=8, max_length=128)
+    rol: RolUsuario | None = None
+    activo: bool | None = None
+
+
+class UsuarioLeer(BaseModel):
+    id: int
+    nombre: str
+    email: EmailStr
+    rol: RolUsuario
+    activo: bool
+    creado_en: datetime
+
+    model_config = ConfigDict(from_attributes=True)    

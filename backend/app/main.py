@@ -3,7 +3,7 @@ from sqlalchemy import text
 from sqlalchemy.orm import Session
 
 from app.database import get_db
-from app.routers import categorias, productos, proveedores
+from app.routers import auth, categorias, productos, proveedores, usuarios
 
 app = FastAPI(title="StockPyme")
 
@@ -21,3 +21,7 @@ def salud():
 def salud_db(db: Session = Depends(get_db)):
     db.execute(text("SELECT 1"))
     return {"base_de_datos": "ok"}
+
+app.include_router(auth.router)
+
+app.include_router(usuarios.router)

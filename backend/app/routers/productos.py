@@ -4,6 +4,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.database import get_db
+from app.dependencias import get_usuario_actual, solo_admin
 from app.models import Categoria, Producto, Proveedor
 from app.schemas import ProductoActualizar, ProductoCrear, ProductoLeer
 
@@ -35,7 +36,11 @@ def guardar(db: Session, producto: Producto) -> None:
     db.refresh(producto)
 
 
-@router.get("", response_model=list[ProductoLeer])
+@router.get(
+    "",
+    response_model=list[ProductoLeer],
+    dependencies=[Depends(get_usuario_actual)],
+)
 def listar_productos(
     buscar: str | None = None,
     categoria_id: int | None = None,
@@ -55,7 +60,11 @@ def listar_productos(
     return db.scalars(consulta).all()
 
 
-@router.get("/stock-bajo", response_model=list[ProductoLeer])
+@router.get(
+    "/stock-bajo",
+    response_model=list[ProductoLeer],
+    dependencies=[Depends(get_usuario_actual)],
+)
 def productos_stock_bajo(db: Session = Depends(get_db)):
     consulta = (
         select(Producto)
@@ -66,12 +75,21 @@ def productos_stock_bajo(db: Session = Depends(get_db)):
     return db.scalars(consulta).all()
 
 
-@router.get("/{producto_id}", response_model=ProductoLeer)
+@router.get(
+    "/{producto_id}",
+    response_model=ProductoLeer,
+    dependencies=[Depends(get_usuario_actual)],
+)
 def obtener_producto(producto_id: int, db: Session = Depends(get_db)):
     return obtener_o_404(db, producto_id)
 
 
-@router.post("", response_model=ProductoLeer, status_code=status.HTTP_201_CREATED)
+@router.post(
+    "",
+    response_model=ProductoLeer,
+    status_code=status.HTTP_201_CREATED,
+    dependencies=[Depends(solo_admin)],
+)
 def crear_producto(datos: ProductoCrear, db: Session = Depends(get_db)):
     validar_relaciones(db, datos.categoria_id, datos.proveedor_id)
     producto = Producto(**datos.model_dump())
@@ -80,7 +98,11 @@ def crear_producto(datos: ProductoCrear, db: Session = Depends(get_db)):
     return producto
 
 
-@router.patch("/{producto_id}", response_model=ProductoLeer)
+@router.patch(
+    "/{producto_id}",
+    response_model=ProductoLeer,
+    dependencies=[Depends(solo_admin)],
+)
 def actualizar_producto(
     producto_id: int, datos: ProductoActualizar, db: Session = Depends(get_db)
 ):
@@ -93,7 +115,11 @@ def actualizar_producto(
     return producto
 
 
-@router.delete("/{producto_id}", status_code=status.HTTP_204_NO_CONTENT)
+@router.delete(
+    "/{producto_id}",
+    status_code=status.HTTP_204_NO_CONTENT,
+    dependencies=[Depends(solo_admin)],
+)
 def desactivar_producto(producto_id: int, db: Session = Depends(get_db)):
     producto = obtener_o_404(db, producto_id)
     producto.activo = False
