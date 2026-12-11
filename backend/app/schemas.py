@@ -1,6 +1,6 @@
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict, EmailStr, Field
-from app.models import RolUsuario
+from pydantic import BaseModel, ConfigDict, EmailStr, Field, model_validator
+from app.models import RolUsuario, TipoMovimiento
 
 class CategoriaCrear(BaseModel):
     nombre: str = Field(min_length=1, max_length=100)
@@ -94,6 +94,35 @@ class UsuarioLeer(BaseModel):
     email: EmailStr
     rol: RolUsuario
     activo: bool
+    creado_en: datetime
+
+    model_config = ConfigDict(from_attributes=True)    
+
+class MovimientoCrear(BaseModel):
+    producto_id: int
+    tipo: TipoMovimiento
+    cantidad: int
+    motivo: str = Field(min_length=1, max_length=200)
+
+    @model_validator(mode="after")
+    def validar_movimiento(self):
+        if self.tipo not in (TipoMovimiento.entrada, TipoMovimiento.ajuste):
+            raise ValueError("Solo se permiten movimientos de tipo entrada o ajuste")
+        if self.cantidad == 0:
+            raise ValueError("La cantidad no puede ser 0")
+        if self.tipo == TipoMovimiento.entrada and self.cantidad < 0:
+            raise ValueError("Una entrada debe tener cantidad positiva")
+        return self
+
+
+class MovimientoLeer(BaseModel):
+    id: int
+    producto_id: int
+    tipo: TipoMovimiento
+    cantidad: int
+    motivo: str | None
+    usuario_id: int
+    venta_id: int | None
     creado_en: datetime
 
     model_config = ConfigDict(from_attributes=True)    

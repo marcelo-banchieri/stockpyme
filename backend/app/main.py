@@ -3,14 +3,14 @@ from sqlalchemy import text
 from sqlalchemy.orm import Session
 
 from app.database import get_db
-from app.routers import auth, categorias, productos, proveedores, usuarios
+from app.routers import auth, categorias, productos, proveedores, stock, usuarios
 
 app = FastAPI(title="StockPyme")
 
 app.include_router(categorias.router)
 app.include_router(proveedores.router)
 app.include_router(productos.router)
-
+app.include_router(stock.router)
 
 @app.get("/salud")
 def salud():
