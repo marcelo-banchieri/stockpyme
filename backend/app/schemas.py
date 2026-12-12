@@ -1,6 +1,6 @@
-from datetime import datetime
+from datetime import date, datetime
 from pydantic import BaseModel, ConfigDict, EmailStr, Field, model_validator
-from app.models import RolUsuario, TipoMovimiento
+from app.models import EstadoVenta, MetodoPago, RolUsuario, TipoMovimiento
 
 class CategoriaCrear(BaseModel):
     nombre: str = Field(min_length=1, max_length=100)
@@ -125,4 +125,53 @@ class MovimientoLeer(BaseModel):
     venta_id: int | None
     creado_en: datetime
 
-    model_config = ConfigDict(from_attributes=True)    
+    model_config = ConfigDict(from_attributes=True)
+
+class ItemVentaCrear(BaseModel):
+    producto_id: int
+    cantidad: int = Field(gt=0)
+
+
+class VentaCrear(BaseModel):
+    metodo_pago: MetodoPago
+    items: list[ItemVentaCrear] = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def sin_productos_repetidos(self):
+        ids = [item.producto_id for item in self.items]
+        if len(ids) != len(set(ids)):
+            raise ValueError("Un producto no puede repetirse: suma sus cantidades")
+        return self
+
+
+class DetalleVentaLeer(BaseModel):
+    id: int
+    producto_id: int
+    cantidad: int
+    precio_unitario: int
+    subtotal: int
+
+    model_config = ConfigDict(from_attributes=True)
+
+
+class VentaLeer(BaseModel):
+    id: int
+    usuario_id: int
+    fecha: datetime
+    total: int
+    metodo_pago: MetodoPago
+    estado: EstadoVenta
+    detalles: list[DetalleVentaLeer]        
+
+class VentaDiariaLeer(BaseModel):
+    fecha: date
+    cantidad_ventas: int
+    total: int
+
+
+class ProductoMasVendidoLeer(BaseModel):
+    producto_id: int
+    sku: str
+    nombre: str
+    unidades: int
+    ingresos: int
