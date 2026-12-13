@@ -1,5 +1,7 @@
 # StockPyme
 
+[![Tests](https://github.com/marcelo-banchieri/stockpyme/actions/workflows/tests.yml/badge.svg)](https://github.com/marcelo-banchieri/stockpyme/actions/workflows/tests.yml)
+
 Sistema de inventario y ventas para una pyme, con API REST, autenticación por roles y control de stock transaccional.
 
 Proyecto de portafolio construido con **FastAPI**, **PostgreSQL**, **SQLAlchemy** y **Alembic**.
@@ -117,7 +119,8 @@ stockpyme/
 - [x] Fase 1: backend base y CRUD del catálogo
 - [x] Fase 2: stock, ventas y reportes
 - [x] Fase 3: autenticación y roles
-- [ ] Tests automáticos con pytest
+- [x] Tests automáticos con pytest
+- [x] Integración continua con GitHub Actions
 - [ ] Frontend con React
 - [ ] Docker Compose completo, integración continua y demo en línea
 
