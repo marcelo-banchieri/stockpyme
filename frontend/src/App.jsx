@@ -1,5 +1,6 @@
 import { useState } from "react";
 import Login from "./pages/Login";
+import Productos from "./pages/Productos";
 import { getToken, borrarToken } from "./api";
 
 function App() {
@@ -15,14 +16,19 @@ function App() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-100 p-8">
-      <h1 className="text-2xl font-bold text-slate-800">Sesión iniciada</h1>
-      <button
-        onClick={cerrarSesion}
-        className="mt-4 rounded-lg bg-slate-700 px-4 py-2 text-white hover:bg-slate-800"
-      >
-        Cerrar sesión
-      </button>
+    <div className="min-h-screen bg-slate-100">
+      <header className="flex items-center justify-between bg-white px-8 py-4 shadow">
+        <h1 className="text-xl font-bold text-slate-800">StockPyme</h1>
+        <button
+          onClick={cerrarSesion}
+          className="rounded-lg bg-slate-700 px-4 py-2 text-sm text-white hover:bg-slate-800"
+        >
+          Cerrar sesión
+        </button>
+      </header>
+      <main className="mx-auto max-w-5xl p-8">
+        <Productos />
+      </main>
     </div>
   );
 }

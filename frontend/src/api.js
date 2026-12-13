@@ -28,3 +28,39 @@ export async function login(email, password) {
   const datos = await respuesta.json();
   localStorage.setItem("token", datos.access_token);
 }
+
+export async function pedir(ruta, { metodo = "GET", cuerpo } = {}) {
+  const encabezados = { Authorization: `Bearer ${getToken()}` };
+  if (cuerpo) {
+    encabezados["Content-Type"] = "application/json";
+  }
+
+  let respuesta;
+  try {
+    respuesta = await fetch(`${API_URL}${ruta}`, {
+      method: metodo,
+      headers: encabezados,
+      body: cuerpo ? JSON.stringify(cuerpo) : undefined,
+    });
+  } catch {
+    throw new Error("No se pudo conectar con el servidor");
+  }
+
+  if (respuesta.status === 401) {
+    borrarToken();
+    window.location.reload();
+    throw new Error("La sesión venció");
+  }
+
+  if (!respuesta.ok) {
+    const datos = await respuesta.json().catch(() => ({}));
+    throw new Error(
+      typeof datos.detail === "string" ? datos.detail : "Error en la solicitud"
+    );
+  }
+
+  if (respuesta.status === 204) {
+    return null;
+  }
+  return respuesta.json();
+}
