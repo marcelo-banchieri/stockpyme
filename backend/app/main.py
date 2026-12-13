@@ -1,11 +1,19 @@
 from fastapi import Depends, FastAPI
 from sqlalchemy import text
 from sqlalchemy.orm import Session
+from fastapi.middleware.cors import CORSMiddleware
 
 from app.database import get_db
 from app.routers import auth, categorias, productos, proveedores, reportes, stock, usuarios, ventas
 
 app = FastAPI(title="StockPyme")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 app.include_router(categorias.router)
 app.include_router(proveedores.router)
