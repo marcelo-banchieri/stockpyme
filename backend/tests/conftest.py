@@ -85,6 +85,7 @@ def headers_vendedor(client, db):
     _crear_usuario(db, "vendedor@test.cl", RolUsuario.vendedor)
     return _headers(client, "vendedor@test.cl")
 
+
 @pytest.fixture
 def producto(db):
     categoria = Categoria(nombre="General")
