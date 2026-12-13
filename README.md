@@ -29,6 +29,7 @@ Proyecto de portafolio construido con **FastAPI**, **PostgreSQL**, **SQLAlchemy*
 ## Tecnologías
 
 Python · FastAPI · Uvicorn · PostgreSQL 16 (Docker) · SQLAlchemy 2 · Alembic · Pydantic · pwdlib (Argon2) · PyJWT
+Frontend: React · Vite · Tailwind CSS
 
 ## Cómo levantarlo desde cero
 
@@ -80,6 +81,24 @@ uvicorn app.main:app --reload
 
 La documentación interactiva queda en **http://127.0.0.1:8000/docs**. Para probar los endpoints protegidos, usa el botón **Authorize** con el correo y la contraseña del administrador.
 
+## Cómo levantar el frontend
+
+Requisitos: Node.js (versión LTS) y la API funcionando en `http://localhost:8000`.
+
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+La aplicación queda en **http://localhost:5173**. Inicia sesión con el administrador que creaste con `crear_admin.py`.
+
+Pantallas:
+
+- **Venta:** caja con carrito, método de pago y cobro.
+- **Productos:** lista con búsqueda y alerta de stock bajo.
+- **Reportes** (solo administrador): ventas por día y productos más vendidos.
+
 ## Endpoints y permisos
 
 | Grupo | Ruta | Permiso |
@@ -121,8 +140,9 @@ stockpyme/
 - [x] Fase 3: autenticación y roles
 - [x] Tests automáticos con pytest
 - [x] Integración continua con GitHub Actions
-- [ ] Frontend con React
-- [ ] Docker Compose completo, integración continua y demo en línea
+- [x] Frontend con React: login, productos, venta y reportes
+- [ ] Administración de stock y usuarios desde el frontend
+- [ ] Docker Compose completo y demo en línea
 
 ## Autor
 
