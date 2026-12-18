@@ -15,6 +15,20 @@ Proyecto de portafolio construido con **FastAPI**, **PostgreSQL**, **SQLAlchemy*
 - **Anulaciones:** una venta anulada repone el stock y conserva el historial.
 - **Reportes:** ventas por día (en hora de Chile) y productos más vendidos.
 
+## Capturas
+
+### Venta
+![Pantalla de venta](docs/img/venta.png)
+
+### Productos
+![Lista de productos](docs/img/productos.png)
+
+### Reportes
+![Reportes de ventas](docs/img/reportes.png)
+
+### Inicio de sesión
+![Inicio de sesión](docs/img/login.png)
+
 ## Decisiones técnicas
 
 | Tema | Decisión |
